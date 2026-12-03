@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Editing — AA / Studio Log</title>
+  <meta name="description" content="Video editing portfolio: montage with transitions and a beat-synchronised edit.">
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="AA Studio Log — home"><span class="logo-mark" aria-hidden="true">AA</span>Studio&nbsp;Log</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><span class="nav-num" aria-hidden="true">00</span>Home</a></li>
+          <li><a href="images.html"><span class="nav-num" aria-hidden="true">01</span>Images</a></li>
+          <li><a href="video.html" aria-current="page"><span class="nav-num" aria-hidden="true">02</span>Video</a></li>
+          <li><a href="audio.html"><span class="nav-num" aria-hidden="true">03</span>Audio</a></li>
+          <li><a href="3d-graphics.html"><span class="nav-num" aria-hidden="true">04</span>3D</a></li>
+          <li><a href="animation.html"><span class="nav-num" aria-hidden="true">05</span>Animation</a></li>
+          <li><a href="team.html"><span class="nav-num" aria-hidden="true">06</span>Team</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" title="Light / dark theme"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+      <button class="icon-btn motion-toggle" type="button" aria-pressed="false" title="Turn non-essential animation on or off"><span aria-hidden="true">◐</span><span class="label">Motion on</span></button>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="index.html">Home</a> / Video Editing</p>
+        <span class="num" aria-hidden="true">02</span>
+        <p class="eyebrow">Video Editing</p>
+        <h1>Video editing</h1>
+        <p class="lead">Sequencing, transitions, titles, colour treatment and sync to music. Use the player controls — including full screen — to watch each edit.</p>
+      </div>
+    </header>
+
+    <section aria-label="Video works">
+      <div class="wrap work-list">
+        <article class="work reveal">
+          <div class="work-media">
+            <video controls preload="metadata" playsinline poster="assets/video/steppe-colour-story.jpg" aria-label="Steppe — A Colour Story">
+              <source src="assets/video/steppe-colour-story.mp4" type="video/mp4">
+              Your browser cannot play this video. <a href="assets/video/steppe-colour-story.mp4">Download the MP4</a>.
+            </video>
+          </div>
+          <div>
+            <span class="work-tag">Montage · 16.8 s</span>
+            <h3>Steppe — A Colour Story</h3>
+            <dl class="meta">
+              <div><dt>Concept</dt><dd>A short montage that walks through the image-grading process: raw capture → grade → variations, so the viewer sees the edit as a story.</dd></div>
+              <div><dt>Tools &amp; techniques</dt><dd>FFmpeg (filter graphs) — zoompan, xfade transitions, drawtext titles, drawbox lower third, audio trim/fades, H.264/AAC encoding</dd></div>
+              <div><dt>Work performed</dt><dd><ul><li>Built five 4-second Ken Burns clips (slow 12% push-in) from the edited stills</li><li>Joined them with four different 0.8 s transitions: fade, wipe-left, circle-open, slide-up</li><li>Animated the opening title with a fade-in/fade-out alpha expression</li><li>Added a translucent lower-third bar with numbered captions timed to each clip</li><li>Laid the 100 BPM track underneath, trimmed to 16.8 s with a 0.3 s fade-in and 1.5 s fade-out</li><li>Faded picture in/out and exported 1280×720 H.264 (CRF 25) with fast-start for web streaming</li></ul></dd></div>
+              <div><dt>Author</dt><dd>Alexey Afanassiadi — concept, production, editing and web integration (individual work)</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="work reveal">
+          <div class="work-media">
+            <video controls preload="metadata" playsinline poster="assets/video/beat-cut.jpg" aria-label="Beat Cut / 100 BPM">
+              <source src="assets/video/beat-cut.mp4" type="video/mp4">
+              Your browser cannot play this video. <a href="assets/video/beat-cut.mp4">Download the MP4</a>.
+            </video>
+          </div>
+          <div>
+            <span class="work-tag">Music edit · 14.4 s</span>
+            <h3>Beat Cut / 100 BPM</h3>
+            <dl class="meta">
+              <div><dt>Concept</dt><dd>An edit where every cut lands on the kick drum — practising audiovisual synchronisation and rhythm in editing.</dd></div>
+              <div><dt>Tools &amp; techniques</dt><dd>FFmpeg — lavfi generators (mandelbrot, life, cellauto, gradients), eq colour correction, crop pan, concat, audio offset</dd></div>
+              <div><dt>Work performed</dt><dd><ul><li>Measured the tempo (100 BPM → one beat = 0.6 s) and cut every 2 beats = 1.2 s</li><li>Prepared 12 shots from four generative sources and a vertical pan over the Neon Almaty image</li><li>Colour-corrected each shot (+10–15% contrast, +20–30% saturation) and tinted the cellular-automaton shot orange</li><li>Offset the music by 2.4 s so the first kick lines up with the first cut after the title</li><li>Added a title card and an orange lower third, faded out on the last bar</li></ul></dd></div>
+              <div><dt>Author</dt><dd>Alexey Afanassiadi — concept, production, editing and web integration (individual work)</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <nav class="pager wrap" aria-label="Section pages"><a class="prev" href="images.html"><small>← Previous · 01</small><strong>Images</strong></a><a class="next" href="audio.html"><small>Next · 03 →</small><strong>Audio</strong></a></nav>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Alexey Afanassiadi · MMS102 Final Project · SDU University</p>
+      <p><a href="index.html">Back to home</a> · <a href="team.html#credits">Credits &amp; libraries</a></p>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

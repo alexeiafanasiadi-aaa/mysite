@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animation — AA / Studio Log</title>
+  <meta name="description" content="2D animation: squash and stretch study and an interactive Canvas lab.">
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="AA Studio Log — home"><span class="logo-mark" aria-hidden="true">AA</span>Studio&nbsp;Log</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><span class="nav-num" aria-hidden="true">00</span>Home</a></li>
+          <li><a href="images.html"><span class="nav-num" aria-hidden="true">01</span>Images</a></li>
+          <li><a href="video.html"><span class="nav-num" aria-hidden="true">02</span>Video</a></li>
+          <li><a href="audio.html"><span class="nav-num" aria-hidden="true">03</span>Audio</a></li>
+          <li><a href="3d-graphics.html"><span class="nav-num" aria-hidden="true">04</span>3D</a></li>
+          <li><a href="animation.html" aria-current="page"><span class="nav-num" aria-hidden="true">05</span>Animation</a></li>
+          <li><a href="team.html"><span class="nav-num" aria-hidden="true">06</span>Team</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" title="Light / dark theme"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+      <button class="icon-btn motion-toggle" type="button" aria-pressed="false" title="Turn non-essential animation on or off"><span aria-hidden="true">◐</span><span class="label">Motion on</span></button>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="index.html">Home</a> / Animation</p>
+        <span class="num" aria-hidden="true">05</span>
+        <p class="eyebrow">Animation</p>
+        <h1>Animation</h1>
+        <p class="lead">A frame-by-frame 2D motion study, and a lab where you can change the principles yourself.</p>
+      </div>
+    </header>
+
+    <section aria-label="Animation work">
+      <div class="wrap work-list">
+        <article class="work reveal">
+          <div class="work-media">
+            <video controls preload="metadata" playsinline poster="assets/animation/squash-and-stretch.jpg" aria-label="Squash and Stretch animation">
+              <source src="assets/animation/squash-and-stretch.mp4" type="video/mp4">
+              <a href="assets/animation/squash-and-stretch.mp4">Download the MP4</a>.
+            </video>
+          </div>
+          <div>
+            <span class="work-tag">2D animation · 8 s · 30 fps</span>
+            <h3>Squash &amp; Stretch</h3>
+            <dl class="meta">
+              <div><dt>Concept</dt><dd>A bouncing ball — the classic exercise — used to demonstrate the core principles of animation in 8 seconds.</dd></div>
+              <div><dt>Tools &amp; techniques</dt><dd>Python 3 · Pillow (240 frames drawn programmatically) · FFmpeg (image sequence → H.264, sound sync)</dd></div>
+              <div><dt>Work performed</dt><dd><ul><li><strong>Anticipation:</strong> the ball squashes down for 0.6 s before the first jump</li><li><strong>Arcs &amp; timing:</strong> five parabolic bounces, each shorter and lower (1.1 s → 0.45 s), so the ball loses energy naturally</li><li><strong>Squash &amp; stretch:</strong> stretched along the motion when fast, squashed to 130 % × 72 % on contact, volume preserved</li><li><strong>Follow-through:</strong> a blue ribbon trails 14 frames behind the ball</li><li><strong>Easing:</strong> the title pops in with an ease-out-back overshoot; the roll to rest uses ease-in-out</li><li>Shadow scales with height; the success sound is synced to the title at 6.4 s</li></ul></dd></div>
+              <div><dt>Author</dt><dd>Alexey Afanassiadi — concept, production, editing and web integration (individual work)</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="lab-title">
+      <div class="wrap">
+        <div class="tool reveal">
+          <p class="eyebrow">Canvas 2D · interactive</p>
+          <h2 id="lab-title">Squash &amp; stretch lab</h2>
+          <p>Press play, then change the amount of squash and the easing curve. The dots on the left show the spacing between frames — closer dots mean slower movement.</p>
+          <canvas id="lab-canvas" style="width:100%;height:340px;border-radius:12px" role="img" aria-label="A ball bouncing on a line, with spacing dots on the left"></canvas>
+          <div class="tool-controls">
+            <button id="lab-play" class="icon-btn" type="button" aria-pressed="false"><span aria-hidden="true">▶</span><span class="label">Play</span></button>
+            <label for="lab-squash">Squash</label><input id="lab-squash" type="range" min="0" max="100" value="60">
+            <label for="lab-ease">Easing</label>
+            <select id="lab-ease" class="icon-btn">
+              <option value="gravity">Gravity (ease)</option>
+              <option value="sine">Sine (soft)</option>
+              <option value="linear">Linear (no easing)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="pager wrap" aria-label="Section pages"><a class="prev" href="3d-graphics.html"><small>← Previous · 04</small><strong>3D</strong></a><a class="next" href="team.html"><small>Next · 06 →</small><strong>Team</strong></a></nav>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Alexey Afanassiadi · MMS102 Final Project · SDU University</p>
+      <p><a href="index.html">Back to home</a> · <a href="team.html#credits">Credits &amp; libraries</a></p>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+  <script src="js/anim-lab.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team & Credits — AA / Studio Log</title>
+  <meta name="description" content="Contribution report, interface animation notes and credits for the MMS102 portfolio.">
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="AA Studio Log — home"><span class="logo-mark" aria-hidden="true">AA</span>Studio&nbsp;Log</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><span class="nav-num" aria-hidden="true">00</span>Home</a></li>
+          <li><a href="images.html"><span class="nav-num" aria-hidden="true">01</span>Images</a></li>
+          <li><a href="video.html"><span class="nav-num" aria-hidden="true">02</span>Video</a></li>
+          <li><a href="audio.html"><span class="nav-num" aria-hidden="true">03</span>Audio</a></li>
+          <li><a href="3d-graphics.html"><span class="nav-num" aria-hidden="true">04</span>3D</a></li>
+          <li><a href="animation.html"><span class="nav-num" aria-hidden="true">05</span>Animation</a></li>
+          <li><a href="team.html" aria-current="page"><span class="nav-num" aria-hidden="true">06</span>Team</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" title="Light / dark theme"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+      <button class="icon-btn motion-toggle" type="button" aria-pressed="false" title="Turn non-essential animation on or off"><span aria-hidden="true">◐</span><span class="label">Motion on</span></button>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="index.html">Home</a> / Team</p>
+        <span class="num" aria-hidden="true">06</span>
+        <p class="eyebrow">Team & credits</p>
+        <h1>Contributions</h1>
+        <p class="lead">This is an individual project: every piece of media and every line of the site was produced by one person. The table below documents the work area by area.</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="contrib-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="contrib-title">Team contributions</h2></div>
+        <div class="table-wrap reveal">
+          <table>
+            <caption class="visually-hidden">Contribution report: student, area, work completed, related files</caption>
+            <thead><tr><th scope="col">Student name</th><th scope="col">Area of responsibility</th><th scope="col">Specific work completed</th><th scope="col">Related files or sections</th></tr></thead>
+            <tbody><tr><td>Alexey Afanassiadi</td><td>Image Editing</td><td>Six image works and the before/after pairs: grading, restoration, poster, composites; thumbnails for the gallery</td><td><code>assets/images/</code>, <code>tools/make_images.py</code>, images.html</td></tr><tr><td>Alexey Afanassiadi</td><td>Video Editing</td><td>Two edits: montage with transitions/titles and a beat-synced music edit; posters; web-optimised H.264</td><td><code>assets/video/</code>, <code>tools/make_video.sh</code>, video.html</td></tr><tr><td>Alexey Afanassiadi</td><td>Audio Editing</td><td>Soundscape, beat mix and UI sound kit: synthesis, arrangement, mixing, fades, MP3 export</td><td><code>assets/audio/</code>, <code>tools/make_audio.py</code>, audio.html</td></tr><tr><td>Alexey Afanassiadi</td><td>3D Graphics</td><td>Yurt, vase and planet models with UVs, textures and PBR materials; glTF export</td><td><code>assets/models/</code>, <code>tools/make_models.py</code>, 3d-graphics.html</td></tr><tr><td>Alexey Afanassiadi</td><td>Animation</td><td>240-frame squash &amp; stretch animation and the interactive lab</td><td><code>assets/animation/</code>, <code>tools/make_animation.py</code>, <code>js/anim-lab.js</code></td></tr><tr><td>Alexey Afanassiadi</td><td>Website design</td><td>Visual identity (palette, type, grid), responsive layout, components, interface animations, reduced-motion mode</td><td><code>css/style.css</code>, all HTML pages</td></tr><tr><td>Alexey Afanassiadi</td><td>JavaScript</td><td>Navigation/menu, scroll reveals, lightbox, Canvas comparison tool, hero canvas, audio visualiser, Three.js viewer</td><td><code>js/*.js</code></td></tr><tr><td>Alexey Afanassiadi</td><td>Testing &amp; docs</td><td>Desktop/tablet/mobile and keyboard testing, README, contribution report</td><td><code>README.md</code>, <code>docs/CONTRIBUTIONS.md</code></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="anim-notes">
+      <div class="wrap">
+        <div class="section-head"><h2 id="anim-notes">Interface animations</h2></div>
+        <div class="credits">
+          <div class="credit reveal"><h3>Page entrance</h3><p>CSS keyframe fade + 12 px rise on <code>main</code> (600 ms), plus cross-document View Transitions where supported. Navigation is never delayed.</p></div>
+          <div class="credit reveal"><h3>Scroll reveals</h3><p>IntersectionObserver adds <code>.is-visible</code>; staggered by 70 ms. Content is visible without JS.</p></div>
+          <div class="credit reveal"><h3>Feedback</h3><p>Buttons scale on press, cards lift with a shadow and an orange disc, arrows nudge on hover. All also triggered by keyboard focus.</p></div>
+          <div class="credit reveal"><h3>Menu &amp; lightbox</h3><p>Mobile menu opens with a clip-path wipe and the burger morphs to ×; lightbox fades and scales in.</p></div>
+          <div class="credit reveal"><h3>Canvas motion</h3><p>Hero signal field and the animation lab run on requestAnimationFrame and pause off-screen or when the tab is hidden.</p></div>
+          <div class="credit reveal"><h3>Reduced motion</h3><p>The ◐ button in the header (saved per browser) or the OS setting switches off non-essential motion: reveals, marquee, auto-rotate, hero animation.</p></div>
+        </div>
+        <p style="margin-top:1rem">One easing curve — <code>cubic-bezier(.2,.7,.2,1)</code> — and three durations (160 / 320 / 600 ms) are shared across the whole site.</p>
+      </div>
+    </section>
+
+    <section id="credits" aria-labelledby="credits-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="credits-title">Credits &amp; libraries</h2></div>
+        <div class="credits">
+          <div class="credit"><h3>Three.js r170</h3><p>3D rendering, OrbitControls, GLTFLoader, RoomEnvironment. MIT licence. Vendored in <code>vendor/three/</code>.</p></div>
+          <div class="credit"><h3>Fonts</h3><p>Space Grotesk (Florian Karsten) and Inter (Rasmus Andersson), SIL Open Font Licence, self-hosted via Fontsource.</p></div>
+          <div class="credit"><h3>Media tools</h3><p>Python 3 with Pillow, NumPy and trimesh; FFmpeg with libx264, AAC and LAME. Scripts are in <code>tools/</code>.</p></div>
+          <div class="credit"><h3>Original media</h3><p>All images, video, audio, 3D models and the animation were made for this project with the scripts in <code>tools/</code>. No stock media or third-party samples are used.</p></div>
+          <div class="credit"><h3>AI assistance</h3><p>Parts of the code and media scripts were written with the help of Claude (Anthropic), as marked in the Git commit history.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="pager wrap" aria-label="Section pages"><a class="prev" href="animation.html"><small>← Previous · 05</small><strong>Animation</strong></a></nav>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Alexey Afanassiadi · MMS102 Final Project · SDU University</p>
+      <p><a href="index.html">Back to home</a> · <a href="team.html#credits">Credits &amp; libraries</a></p>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

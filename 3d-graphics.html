@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Graphics — AA / Studio Log</title>
+  <meta name="description" content="Interactive 3D viewer with textured glTF models: yurt, vase and low-poly planet.">
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="AA Studio Log — home"><span class="logo-mark" aria-hidden="true">AA</span>Studio&nbsp;Log</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><span class="nav-num" aria-hidden="true">00</span>Home</a></li>
+          <li><a href="images.html"><span class="nav-num" aria-hidden="true">01</span>Images</a></li>
+          <li><a href="video.html"><span class="nav-num" aria-hidden="true">02</span>Video</a></li>
+          <li><a href="audio.html"><span class="nav-num" aria-hidden="true">03</span>Audio</a></li>
+          <li><a href="3d-graphics.html" aria-current="page"><span class="nav-num" aria-hidden="true">04</span>3D</a></li>
+          <li><a href="animation.html"><span class="nav-num" aria-hidden="true">05</span>Animation</a></li>
+          <li><a href="team.html"><span class="nav-num" aria-hidden="true">06</span>Team</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" title="Light / dark theme"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+      <button class="icon-btn motion-toggle" type="button" aria-pressed="false" title="Turn non-essential animation on or off"><span aria-hidden="true">◐</span><span class="label">Motion on</span></button>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="index.html">Home</a> / 3D Graphics</p>
+        <span class="num" aria-hidden="true">04</span>
+        <p class="eyebrow">3D Graphics</p>
+        <h1>3D graphics</h1>
+        <p class="lead">Real-time models — not renders. Drag to orbit, scroll or pinch to zoom, right-drag or two fingers to pan. With the viewer focused: arrow keys orbit, + / − zoom, R resets.</p>
+      </div>
+    </header>
+
+    <section aria-label="3D viewer">
+      <div class="wrap viewer-wrap">
+        <div>
+          <div class="model-tabs" role="group" aria-label="Choose a model"><button class="icon-btn" type="button" data-model="yurt" aria-pressed="true" aria-controls="viewer">Kazakh Yurt</button><button class="icon-btn" type="button" data-model="vase" aria-pressed="false" aria-controls="viewer">Glazed Vase</button><button class="icon-btn" type="button" data-model="planet" aria-pressed="false" aria-controls="viewer">Low-poly Planet</button></div>
+          <div id="viewer" class="viewer" tabindex="0" role="application" aria-label="3D viewer">
+            <div class="viewer-status" aria-live="polite">Loading 3D viewer…</div>
+            <span class="viewer-hint" aria-hidden="true">Drag · Scroll · Pinch</span>
+            <noscript><p class="viewer-status">The 3D viewer needs JavaScript.</p></noscript>
+          </div>
+          <div class="viewer-controls" role="group" aria-label="Viewer controls">
+            <button id="btn-zoom-in" class="icon-btn" type="button" aria-label="Zoom in">＋</button>
+            <button id="btn-zoom-out" class="icon-btn" type="button" aria-label="Zoom out">－</button>
+            <button id="btn-reset" class="icon-btn" type="button">Reset view</button>
+            <button id="btn-autorotate" class="icon-btn" type="button" aria-pressed="false">Auto-rotate</button>
+            <button id="btn-wire" class="icon-btn" type="button" aria-pressed="false">Wireframe</button>
+            <button id="btn-full" class="icon-btn" type="button">Full screen</button>
+          </div>
+        </div>
+        <div>
+          <article id="info-yurt" class="model-info">
+            <span class="work-tag">3D model · glTF</span>
+            <h3>Kazakh Yurt</h3>
+            <dl class="meta">
+              <div><dt>Concept</dt><dd>A stylised yurt (киіз үй) — a tribute to Kazakh nomadic architecture, with a felt cover and ornament band.</dd></div>
+              <div><dt>Tools &amp; techniques</dt><dd>Python 3 · trimesh · Pillow — lathe (surface of revolution) modelling, UV mapping, procedural textures, PBR materials, glTF export</dd></div>
+              <div><dt>Work performed</dt><dd><ul><li>Modelled the wall (kerege) and domed roof (uyk) as lathe surfaces from 2D profiles, 72 segments each</li><li>Added the roof ring (shanyrak) with crossed wooden bars, a door with a red painted frame, two blue rope bands (baskur) around the wall, a patterned rug and stones on the ground</li><li>Generated UVs from angle × profile length so textures wrap without stretching</li><li>Painted a 1024×512 felt texture: fibre noise, a red ornament band with ram-horn-inspired curls and blue trim</li><li>Set rough, double-sided PBR materials and exported a single binary .glb (≈1.4 MB)</li></ul></dd></div>
+              <div><dt>Author</dt><dd>Alexey Afanassiadi — concept, production, editing and web integration (individual work)</dd></div>
+            </dl>
+          </article>
+          <article id="info-vase" class="model-info" hidden>
+            <span class="work-tag">3D model · glTF</span>
+            <h3>Glazed Vase</h3>
+            <dl class="meta">
+              <div><dt>Concept</dt><dd>A ceramic vase study — testing how a glossy material and a drip glaze read under studio lighting.</dd></div>
+              <div><dt>Tools &amp; techniques</dt><dd>Python 3 · trimesh · NumPy — profile curve design, lathe, texture painting, PBR roughness</dd></div>
+              <div><dt>Work performed</dt><dd><ul><li>Designed the profile with a sine-based belly and a flared neck, revolved at 96 segments</li><li>Painted a 512×512 glaze texture: cobalt top, wavy drip edge, sand-coloured body</li><li>Set low roughness (0.25) so the environment reflections show the glaze</li><li>Closed the base, modelled an inner lip so the rim has thickness, and placed the vase on a dark plinth</li></ul></dd></div>
+              <div><dt>Author</dt><dd>Alexey Afanassiadi — concept, production, editing and web integration (individual work)</dd></div>
+            </dl>
+          </article>
+          <article id="info-planet" class="model-info" hidden>
+            <span class="work-tag">3D model · glTF</span>
+            <h3>Low-poly Planet</h3>
+            <dl class="meta">
+              <div><dt>Concept</dt><dd>A tiny flat-shaded world — practising procedural geometry and colour-by-height.</dd></div>
+              <div><dt>Tools &amp; techniques</dt><dd>Python 3 · trimesh · NumPy — icosphere subdivision, noise displacement, face colours, instanced props</dd></div>
+              <div><dt>Work performed</dt><dd><ul><li>Subdivided an icosphere three times (1,280 faces) and displaced vertices with six layered sine-noise octaves</li><li>Flattened everything below 'sea level' to create oceans</li><li>Coloured faces by height bands: water, sand, grass, rock, snow</li><li>Placed 40 cone trees on grass faces, each aligned to the surface normal; added 7 low-poly clouds and a small moon</li><li>Kept it light — about 170 KB</li></ul></dd></div>
+              <div><dt>Author</dt><dd>Alexey Afanassiadi — concept, production, editing and web integration (individual work)</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="pager wrap" aria-label="Section pages"><a class="prev" href="audio.html"><small>← Previous · 03</small><strong>Audio</strong></a><a class="next" href="animation.html"><small>Next · 05 →</small><strong>Animation</strong></a></nav>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Alexey Afanassiadi · MMS102 Final Project · SDU University</p>
+      <p><a href="index.html">Back to home</a> · <a href="team.html#credits">Credits &amp; libraries</a></p>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/viewer3d.js"></script>
+</body>
+</html>

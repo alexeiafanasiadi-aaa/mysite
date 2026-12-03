@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio Editing — AA / Studio Log</title>
+  <meta name="description" content="Audio portfolio: soundscape, beat mix and UI sound design with a live spectrum visualiser.">
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="AA Studio Log — home"><span class="logo-mark" aria-hidden="true">AA</span>Studio&nbsp;Log</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><span class="nav-num" aria-hidden="true">00</span>Home</a></li>
+          <li><a href="images.html"><span class="nav-num" aria-hidden="true">01</span>Images</a></li>
+          <li><a href="video.html"><span class="nav-num" aria-hidden="true">02</span>Video</a></li>
+          <li><a href="audio.html" aria-current="page"><span class="nav-num" aria-hidden="true">03</span>Audio</a></li>
+          <li><a href="3d-graphics.html"><span class="nav-num" aria-hidden="true">04</span>3D</a></li>
+          <li><a href="animation.html"><span class="nav-num" aria-hidden="true">05</span>Animation</a></li>
+          <li><a href="team.html"><span class="nav-num" aria-hidden="true">06</span>Team</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" title="Light / dark theme"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+      <button class="icon-btn motion-toggle" type="button" aria-pressed="false" title="Turn non-essential animation on or off"><span aria-hidden="true">◐</span><span class="label">Motion on</span></button>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="index.html">Home</a> / Audio Editing</p>
+        <span class="num" aria-hidden="true">03</span>
+        <p class="eyebrow">Audio Editing</p>
+        <h1>Audio editing</h1>
+        <p class="lead">Soundscape, music mix and sound design. Nothing plays until you press play; only one track plays at a time. The bars above each player are a live Canvas spectrum.</p>
+      </div>
+    </header>
+
+    <section aria-label="Audio works">
+      <div class="wrap work-list">
+        <article class="work reveal">
+          <div class="track" data-color="#2855ff">
+            <div class="track-head"><h3 id="t-rain-soundscape">Rain over Medeu</h3><span class="track-len">Soundscape · 0:40</span></div>
+            <canvas aria-hidden="true"></canvas>
+            <audio controls preload="metadata" aria-labelledby="t-rain-soundscape">
+              <source src="assets/audio/rain-soundscape.mp3" type="audio/mpeg">
+              <a href="assets/audio/rain-soundscape.mp3">Download Rain over Medeu (MP3)</a>
+            </audio>
+          </div>
+          <div>
+            <span class="work-tag">Soundscape</span>
+            <h3>Rain over Medeu</h3>
+            <dl class="meta">
+              <div><dt>Concept</dt><dd>A calm stereo soundscape of mountain rain with a low drone and distant birds — built for focus/ambient listening.</dd></div>
+              <div><dt>Tools &amp; techniques</dt><dd>Python 3 · NumPy (synthesis, FFT filtering) · FFmpeg (MP3 encode)</dd></div>
+              <div><dt>Work performed</dt><dd><ul><li>Shaped white noise with a 6 kHz low-pass and 400 Hz high-pass into a rain bed, separate for left/right for width</li><li>Added 900 individual droplets (short decaying tones) and delayed them in the right channel</li><li>Modulated the rain level with a slow 17 s swell; layered a 55 Hz + 82.5 Hz drone</li><li>Synthesised five bird-call phrases with frequency-modulated chirps, panned left</li><li>Normalised to −1 dBFS peak, 3 s fade-in / 5 s fade-out, encoded MP3 160 kbps</li></ul></dd></div>
+              <div><dt>Author</dt><dd>Alexey Afanassiadi — concept, production, editing and web integration (individual work)</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="work reveal">
+          <div class="track" data-color="#ff5a1f">
+            <div class="track-head"><h3 id="t-pulse-102">Pulse 102</h3><span class="track-len">Beat mix · 0:38</span></div>
+            <canvas aria-hidden="true"></canvas>
+            <audio controls preload="metadata" aria-labelledby="t-pulse-102">
+              <source src="assets/audio/pulse-102.mp3" type="audio/mpeg">
+              <a href="assets/audio/pulse-102.mp3">Download Pulse 102 (MP3)</a>
+            </audio>
+          </div>
+          <div>
+            <span class="work-tag">Beat mix</span>
+            <h3>Pulse 102</h3>
+            <dl class="meta">
+              <div><dt>Concept</dt><dd>A 16-bar electronic loop at 100 BPM — practice in arrangement, mixing and dynamics. It is also the soundtrack of both video edits.</dd></div>
+              <div><dt>Tools &amp; techniques</dt><dd>Python 3 · NumPy — drum/bass/pad synthesis, arrangement, sidechain ducking, soft-clip limiting</dd></div>
+              <div><dt>Work performed</dt><dd><ul><li>Designed the kick (pitch-swept sine) and hi-hats (high-passed noise bursts)</li><li>Arranged: intro pads (bars 1–2), bass enters bar 3, hats double from bar 3, full groove after</li><li>Wrote a four-chord progression (Am–F–G–Em) as detuned square-wave pads, low-passed at 1.8 kHz</li><li>Sidechain-ducked pads and bass on every kick so the low end stays clean</li><li>Panned hats left/right, soft-clip limited the master, 4 s fade-out</li></ul></dd></div>
+              <div><dt>Author</dt><dd>Alexey Afanassiadi — concept, production, editing and web integration (individual work)</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="work reveal">
+          <div class="track" data-color="#f6c343">
+            <div class="track-head"><h3 id="t-ui-sound-kit">UI Sound Kit</h3><span class="track-len">Sound design · 0:14</span></div>
+            <canvas aria-hidden="true"></canvas>
+            <audio controls preload="metadata" aria-labelledby="t-ui-sound-kit">
+              <source src="assets/audio/ui-sound-kit.mp3" type="audio/mpeg">
+              <a href="assets/audio/ui-sound-kit.mp3">Download UI Sound Kit (MP3)</a>
+            </audio>
+          </div>
+          <div>
+            <span class="work-tag">Sound design</span>
+            <h3>UI Sound Kit</h3>
+            <dl class="meta">
+              <div><dt>Concept</dt><dd>Six interface sounds (click, toggle on/off, notification, whoosh, error, success) designed to feel like one family.</dd></div>
+              <div><dt>Tools &amp; techniques</dt><dd>Python 3 · NumPy — additive synthesis, envelopes, filtered noise, stereo delay</dd></div>
+              <div><dt>Work performed</dt><dd><ul><li>Designed each sound with short attack and exponential decay envelopes</li><li>Used rising intervals for positive feedback (toggle on, success arpeggio C–E–G–C) and falling square tones for the error</li><li>Created the whoosh from low-passed noise with a sin² swell</li><li>Widened to stereo with a 5 ms channel delay, normalised to −1.4 dBFS</li><li>Spaced sounds 1–2 s apart in one reel so each can be heard separately</li></ul></dd></div>
+              <div><dt>Author</dt><dd>Alexey Afanassiadi — concept, production, editing and web integration (individual work)</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <nav class="pager wrap" aria-label="Section pages"><a class="prev" href="video.html"><small>← Previous · 02</small><strong>Video</strong></a><a class="next" href="3d-graphics.html"><small>Next · 04 →</small><strong>3D</strong></a></nav>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Alexey Afanassiadi · MMS102 Final Project · SDU University</p>
+      <p><a href="index.html">Back to home</a> · <a href="team.html#credits">Credits &amp; libraries</a></p>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+  <script src="js/audio-viz.js" defer></script>
+</body>
+</html>

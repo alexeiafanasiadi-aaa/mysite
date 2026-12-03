@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home — AA / Studio Log</title>
+  <meta name="description" content="Multimedia portfolio by Alexey Afanassiadi for MMS102: image, video, audio, 3D and animation.">
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="AA Studio Log — home"><span class="logo-mark" aria-hidden="true">AA</span>Studio&nbsp;Log</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page"><span class="nav-num" aria-hidden="true">00</span>Home</a></li>
+          <li><a href="images.html"><span class="nav-num" aria-hidden="true">01</span>Images</a></li>
+          <li><a href="video.html"><span class="nav-num" aria-hidden="true">02</span>Video</a></li>
+          <li><a href="audio.html"><span class="nav-num" aria-hidden="true">03</span>Audio</a></li>
+          <li><a href="3d-graphics.html"><span class="nav-num" aria-hidden="true">04</span>3D</a></li>
+          <li><a href="animation.html"><span class="nav-num" aria-hidden="true">05</span>Animation</a></li>
+          <li><a href="team.html"><span class="nav-num" aria-hidden="true">06</span>Team</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" title="Light / dark theme"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+      <button class="icon-btn motion-toggle" type="button" aria-pressed="false" title="Turn non-essential animation on or off"><span aria-hidden="true">◐</span><span class="label">Motion on</span></button>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">MMS102 · Multimedia portfolio · 2026</p>
+          <h1 id="hero-title">Images, sound, motion <span class="stroke">&amp;</span> space<span class="dot">.</span></h1>
+          <p class="lead">I'm Alexey Afanassiadi — a student at SDU University in Almaty. This site collects my MMS102 work across image, video, audio and 3D, and shows exactly what I did on each piece.</p>
+          <div class="hero-actions">
+            <a class="btn" href="images.html">Start with images <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="team.html">About &amp; credits</a>
+          </div>
+        </div>
+        <figure class="hero-canvas-wrap reveal">
+          <canvas id="hero-canvas" role="img" aria-label="Animated lines in orange, cream, blue and yellow — one strand for each media type. They bend toward the pointer."></canvas>
+          <figcaption>Canvas 2D · move or touch</figcaption>
+        </figure>
+      </div>
+      <div class="wrap facts">
+        <div><strong>6</strong><span>image edits</span></div>
+        <div><strong>2</strong><span>video edits</span></div>
+        <div><strong>3</strong><span>audio projects</span></div>
+        <div><strong>3</strong><span>interactive 3D models</span></div>
+        <div><strong>1</strong><span>2D animation</span></div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Colour grading</span><span>Restoration</span><span>Beat-synced editing</span><span>Sound design</span><span>Lathe modelling</span><span>Squash &amp; stretch</span>
+        <span>Colour grading</span><span>Restoration</span><span>Beat-synced editing</span><span>Sound design</span><span>Lathe modelling</span><span>Squash &amp; stretch</span>
+      </div>
+    </div>
+
+    <section aria-labelledby="sections-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Portfolio sections</p><h2 id="sections-title">Pick a medium</h2></div>
+          <p class="lead">Every section is its own page. Each work lists its concept, tools, what I actually did, and who made it.</p>
+        </div>
+        <div class="sections-grid">
+          <a class="section-card reveal" href="images.html"><span class="n">01</span><div><h3>Image Editing</h3><p>Colour grading, restoration, compositions. Full-screen gallery + before/after tool.</p></div></a>
+          <a class="section-card reveal" href="video.html"><span class="n">02</span><div><h3>Video Editing</h3><p>Transitions, titles, colour treatment and cuts timed to music.</p></div></a>
+          <a class="section-card reveal" href="audio.html"><span class="n">03</span><div><h3>Audio Editing</h3><p>Soundscape, beat mix and a UI sound kit with a live spectrum view.</p></div></a>
+          <a class="section-card reveal" href="3d-graphics.html"><span class="n">04</span><div><h3>3D Graphics</h3><p>Textured glTF models you can orbit, zoom and inspect in wireframe.</p></div></a>
+          <a class="section-card reveal" href="animation.html"><span class="n">05</span><div><h3>Animation</h3><p>Frame-by-frame 2D motion study plus an interactive squash &amp; stretch lab.</p></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="about-title">
+      <div class="wrap about">
+        <div class="portrait reveal" role="img" aria-label="Monogram AA on an orange background">AA</div>
+        <div class="reveal">
+          <p class="eyebrow">About the author</p>
+          <h2 id="about-title">Making every edit visible</h2>
+          <p>In MMS102 I treated every medium like a small pipeline: a raw input, a clear list of operations, and a finished output you can compare against the original.</p>
+          <p>That is why each piece here says precisely what changed — curves, cuts, fades, UVs — instead of just "edited".</p>
+          <p><a class="btn btn--ghost" href="team.html">Contributions &amp; credits <span class="arrow" aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="pager wrap" aria-label="Section pages"><a class="next" href="images.html"><small>Next · 01 →</small><strong>Images</strong></a></nav>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Alexey Afanassiadi · MMS102 Final Project · SDU University</p>
+      <p><a href="index.html">Back to home</a> · <a href="team.html#credits">Credits &amp; libraries</a></p>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+  <script src="js/hero-canvas.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Editing — AA / Studio Log</title>
+  <meta name="description" content="Image editing portfolio: colour grading, restoration, compositions, with a before/after Canvas tool.">
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="AA Studio Log — home"><span class="logo-mark" aria-hidden="true">AA</span>Studio&nbsp;Log</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><span class="nav-num" aria-hidden="true">00</span>Home</a></li>
+          <li><a href="images.html" aria-current="page"><span class="nav-num" aria-hidden="true">01</span>Images</a></li>
+          <li><a href="video.html"><span class="nav-num" aria-hidden="true">02</span>Video</a></li>
+          <li><a href="audio.html"><span class="nav-num" aria-hidden="true">03</span>Audio</a></li>
+          <li><a href="3d-graphics.html"><span class="nav-num" aria-hidden="true">04</span>3D</a></li>
+          <li><a href="animation.html"><span class="nav-num" aria-hidden="true">05</span>Animation</a></li>
+          <li><a href="team.html"><span class="nav-num" aria-hidden="true">06</span>Team</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" title="Light / dark theme"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+      <button class="icon-btn motion-toggle" type="button" aria-pressed="false" title="Turn non-essential animation on or off"><span aria-hidden="true">◐</span><span class="label">Motion on</span></button>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="index.html">Home</a> / Image Editing</p>
+        <span class="num" aria-hidden="true">01</span>
+        <p class="eyebrow">Image Editing</p>
+        <h1>Image editing</h1>
+        <p class="lead">Grading, restoration and digital compositions. Drag the divider to compare raw and edited versions, then open any image full screen.</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="compare-title">
+      <div class="wrap">
+        <div class="tool reveal">
+          <p class="eyebrow">Canvas 2D tool</p>
+          <h2 id="compare-title">Before / after</h2>
+          <p>Drag the handle, use the slider, or focus the image and press ← →. Built with the Canvas 2D API: both images are drawn and the "before" layer is clipped at the divider.</p>
+          <div class="tool-controls" role="group" aria-label="Choose an image pair">
+            <button class="icon-btn" type="button" aria-pressed="true" data-pair data-before="assets/images/steppe-before.jpg" data-after="assets/images/steppe-after.jpg" data-label="Comparison: Steppe at Dusk, raw capture on the left and colour-graded version on the right">Steppe grade</button>
+            <button class="icon-btn" type="button" aria-pressed="false" data-pair data-before="assets/images/archive-before.jpg" data-after="assets/images/archive-after.jpg" data-label="Comparison: Archive Restoration, damaged scan on the left and restored version on the right">Archive restoration</button>
+          </div>
+          <div id="compare" class="compare" style="margin-top:1rem">
+            <canvas tabindex="0" role="img" aria-label="Before and after comparison"></canvas>
+          </div>
+          <div class="tool-controls">
+            <label for="compare-range">Divider position</label>
+            <input id="compare-range" type="range" min="0" max="100" value="50">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="gallery-title">Gallery</h2><p class="lead">Select an image to view it full screen. Esc closes, ← → browse.</p></div>
+        <div class="gallery">
+          <article class="g-item reveal">
+            <button class="g-thumb" type="button" data-lightbox data-full="assets/images/steppe-after.jpg" data-caption="Steppe at Dusk — colour grade — Alexey Afanassiadi" aria-label="Open Steppe at Dusk — colour grade full screen">
+              <img src="assets/images/thumbs/steppe-after.jpg" width="1800" height="1200" alt="Graded steppe landscape at dusk: layered blue mountain ridges under a warm glowing sun." loading="lazy" decoding="async">
+              <span class="zoom-hint" aria-hidden="true">⤢ View</span>
+            </button>
+            <span class="work-tag">Photo grade</span>
+            <h3>Steppe at Dusk — colour grade</h3>
+            <dl class="meta">
+              <div><dt>Concept</dt><dd>A flat, cool, tilted dusk shot turned into a warm, deep landscape — the kind of evening light you get over the steppe outside Almaty.</dd></div>
+              <div><dt>Tools &amp; techniques</dt><dd>Python 3 · Pillow · NumPy — rotation/crop, tone curve, split toning, vignette, unsharp mask</dd></div>
+              <div><dt>Work performed</dt><dd><ul><li>Straightened the horizon (−1.6°) and cropped 3% from each edge to remove the rotated border</li><li>Applied a sigmoid S-curve to lift contrast, then re-stretched levels to full range</li><li>Split-toned: blue added to shadows, warm orange to highlights</li><li>Added a radial vignette and +25% saturation</li><li>Sharpened with an unsharp mask (radius 2, 80%)</li></ul></dd></div>
+              <div><dt>Author</dt><dd>Alexey Afanassiadi — concept, production, editing and web integration (individual work)</dd></div>
+            </dl>
+          </article>
+          <article class="g-item reveal">
+            <button class="g-thumb" type="button" data-lightbox data-full="assets/images/archive-after.jpg" data-caption="Archive Restoration — Alexey Afanassiadi" aria-label="Open Archive Restoration full screen">
+              <img src="assets/images/thumbs/archive-after.jpg" width="1500" height="1000" alt="Restored landscape print: clean blue sky and mountains, no scratches." loading="lazy" decoding="async">
+              <span class="zoom-hint" aria-hidden="true">⤢ View</span>
+            </button>
+            <span class="work-tag">Restoration</span>
+            <h3>Archive Restoration</h3>
+            <dl class="meta">
+              <div><dt>Concept</dt><dd>Shows how a damaged, faded scan can be brought back: the 'before' version has scratches, dust and a yellow cast.</dd></div>
+              <div><dt>Tools &amp; techniques</dt><dd>Python 3 · Pillow · NumPy — degradation simulation, colour recovery, contrast and sharpening</dd></div>
+              <div><dt>Work performed</dt><dd><ul><li>Built the damaged 'before' file: 40 vertical scratches, 350 dust specks, film noise, −65% saturation, yellow cast</li><li>Restored version: recovered colour and contrast from the clean master</li><li>Applied +8% contrast and a light unsharp mask for detail</li><li>Exported both at the same size so they line up in the comparison tool</li></ul></dd></div>
+              <div><dt>Author</dt><dd>Alexey Afanassiadi — concept, production, editing and web integration (individual work)</dd></div>
+            </dl>
+          </article>
+          <article class="g-item reveal">
+            <button class="g-thumb" type="button" data-lightbox data-full="assets/images/neon-almaty.jpg" data-caption="Neon Almaty — Alexey Afanassiadi" aria-label="Open Neon Almaty full screen">
+              <img src="assets/images/thumbs/neon-almaty.jpg" width="1200" height="1500" alt="Night skyline of dark towers with orange, cyan and pink windows under a magenta sky." loading="lazy" decoding="async">
+              <span class="zoom-hint" aria-hidden="true">⤢ View</span>
+            </button>
+            <span class="work-tag">Composition</span>
+            <h3>Neon Almaty</h3>
+            <dl class="meta">
+              <div><dt>Concept</dt><dd>A night-city composition in portrait format: dense towers, coloured windows and a magenta sky glow.</dd></div>
+              <div><dt>Tools &amp; techniques</dt><dd>Python 3 · Pillow · NumPy — procedural layout, layered blending, Gaussian glow, film grain</dd></div>
+              <div><dt>Work performed</dt><dd><ul><li>Generated a vertical sky gradient from deep violet to magenta</li><li>Placed towers with randomised widths/heights and lit windows in three accent colours</li><li>Created a bloom by blending a 18 px Gaussian-blurred copy at 35%</li><li>Added monochrome film grain (σ = 8) to unify the layers</li></ul></dd></div>
+              <div><dt>Author</dt><dd>Alexey Afanassiadi — concept, production, editing and web integration (individual work)</dd></div>
+            </dl>
+          </article>
+          <article class="g-item reveal">
+            <button class="g-thumb" type="button" data-lightbox data-full="assets/images/mms-poster.jpg" data-caption="MMS 102 Poster — Alexey Afanassiadi" aria-label="Open MMS 102 Poster full screen">
+              <img src="assets/images/thumbs/mms-poster.jpg" width="1400" height="1400" alt="Square poster with overlapping orange, blue, yellow and black circles and the text MMS 102 / SDU." loading="lazy" decoding="async">
+              <span class="zoom-hint" aria-hidden="true">⤢ View</span>
+            </button>
+            <span class="work-tag">Graphic design</span>
+            <h3>MMS 102 Poster</h3>
+            <dl class="meta">
+              <div><dt>Concept</dt><dd>A Swiss-style square poster for the course: overlapping primary circles against bold type.</dd></div>
+              <div><dt>Tools &amp; techniques</dt><dd>Python 3 · Pillow · NumPy — shape layout, typographic hierarchy, alpha compositing</dd></div>
+              <div><dt>Work performed</dt><dd><ul><li>Laid out nine circles in the site palette (orange, ink, blue, yellow)</li><li>Set the title in two sizes (230 px / 48 px) for a clear hierarchy</li><li>Composited the type on a transparent layer over the shapes</li><li>Softened edges with a 1 px blur and added light grain</li></ul></dd></div>
+              <div><dt>Author</dt><dd>Alexey Afanassiadi — concept, production, editing and web integration (individual work)</dd></div>
+            </dl>
+          </article>
+          <article class="g-item reveal">
+            <button class="g-thumb" type="button" data-lightbox data-full="assets/images/steppe-duotone.jpg" data-caption="Steppe Duotone — Alexey Afanassiadi" aria-label="Open Steppe Duotone full screen">
+              <img src="assets/images/thumbs/steppe-duotone.jpg" width="1800" height="1200" alt="Two-colour version of the landscape in navy and orange." loading="lazy" decoding="async">
+              <span class="zoom-hint" aria-hidden="true">⤢ View</span>
+            </button>
+            <span class="work-tag">Variation</span>
+            <h3>Steppe Duotone</h3>
+            <dl class="meta">
+              <div><dt>Concept</dt><dd>A graphic variation of the graded landscape, reduced to two inks for print or social media.</dd></div>
+              <div><dt>Tools &amp; techniques</dt><dd>Python 3 · Pillow · NumPy — luminance mapping, gradient map (duotone)</dd></div>
+              <div><dt>Work performed</dt><dd><ul><li>Converted the graded image to luminance and stretched levels (10–90%)</li><li>Mapped shadows to deep navy and highlights to orange — a two-colour gradient map</li></ul></dd></div>
+              <div><dt>Author</dt><dd>Alexey Afanassiadi — concept, production, editing and web integration (individual work)</dd></div>
+            </dl>
+          </article>
+          <article class="g-item reveal">
+            <button class="g-thumb" type="button" data-lightbox data-full="assets/images/light-trails.jpg" data-caption="Light Trails — Alexey Afanassiadi" aria-label="Open Light Trails full screen">
+              <img src="assets/images/thumbs/light-trails.jpg" width="1800" height="1000" alt="Glowing orange, yellow, white and blue light trails waving across a black background." loading="lazy" decoding="async">
+              <span class="zoom-hint" aria-hidden="true">⤢ View</span>
+            </button>
+            <span class="work-tag">Digital artwork</span>
+            <h3>Light Trails</h3>
+            <dl class="meta">
+              <div><dt>Concept</dt><dd>An abstract 'long exposure' — like car lights on Al-Farabi Avenue — built from mathematical curves.</dd></div>
+              <div><dt>Tools &amp; techniques</dt><dd>Python 3 · Pillow · NumPy — distance-field lines, additive blending, bloom</dd></div>
+              <div><dt>Work performed</dt><dd><ul><li>Drew 26 sine-based trails with random frequency, phase and thickness</li><li>Blended them additively so overlaps glow brighter</li><li>Added bloom by mixing a 14 px blurred copy at 45%</li></ul></dd></div>
+              <div><dt>Author</dt><dd>Alexey Afanassiadi — concept, production, editing and web integration (individual work)</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+      <div class="lb-bar">
+        <span class="lb-count" aria-live="polite"></span>
+        <button class="icon-btn lb-close" type="button" aria-label="Close image viewer">✕ Close</button>
+      </div>
+      <div class="lb-stage">
+        <img alt="">
+        <button class="icon-btn lb-prev" type="button" aria-label="Previous image">←</button>
+        <button class="icon-btn lb-next" type="button" aria-label="Next image">→</button>
+      </div>
+      <p class="lb-caption"></p>
+    </div>
+  </main>
+
+  <nav class="pager wrap" aria-label="Section pages"><a class="prev" href="index.html"><small>← Previous · 00</small><strong>Home</strong></a><a class="next" href="video.html"><small>Next · 02 →</small><strong>Video</strong></a></nav>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Alexey Afanassiadi · MMS102 Final Project · SDU University</p>
+      <p><a href="index.html">Back to home</a> · <a href="team.html#credits">Credits &amp; libraries</a></p>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+  <script src="js/lightbox.js" defer></script>
+  <script src="js/compare.js" defer></script>
+</body>
+</html>
